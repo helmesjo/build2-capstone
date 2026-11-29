@@ -1,9 +1,13 @@
-: basics
+: version
 :
-$* 'World' >'Hello, World!'
+$* -v >>~"/EOO/"
+/cstool for Capstone Disassembler, v$(version.major)\.$(version.minor)\.$(version.patch)/
+/Capstone build: .*x86=1 .*/
+EOO
 
-: missing-name
+: disassemble
 :
-$* 2>>EOE != 0
-error: missing name
-EOE
+$* x32 '90 91' >>~/EOO/
+/\s*0\s+90\s+nop\s*/
+/\s*1\s+91\s+xchg\s+ecx, eax\s*/
+EOO
