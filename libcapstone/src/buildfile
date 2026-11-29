@@ -72,6 +72,22 @@ objs{*}: c.poptions += -DCAPSTONE_SHARED
 arch/ARM/obj{ARMDisassembler ARMInstPrinter}: c.poptions += -Dtrue=1 -Dfalse=0
 arch/AArch64/obj{AArch64InstPrinter}:         c.poptions += -Dtrue=1 -Dfalse=0
 
+# Disable warnings triggered by the upstream sources.
+#
+if ($c.class == 'msvc')
+  c.coptions += /wd4018 /wd4098 /wd4133 /wd4146 /wd4244 /wd4267 /wd4319 \
+                /wd4334 /wd5286 /wd5287
+else
+{
+  c.coptions += -Wno-pointer-sign -Wno-unused-function
+
+  if ($c.id == 'gcc')
+    c.coptions += -Wno-discarded-qualifiers
+}
+
+if ($c.target.class == 'windows')
+  c.poptions += -D_CRT_SECURE_NO_WARNINGS
+
 # Export options.
 #
 lib{capstone}:

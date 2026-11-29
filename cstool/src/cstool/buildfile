@@ -44,3 +44,8 @@ c.poptions += -DCAPSTONE_HAS_AARCH64    \
               -DCAPSTONE_HAS_XCORE      \
               -DCAPSTONE_HAS_XTENSA     \
               -DCAPSTONE_USE_SYS_DYN_MEM
+
+# Disable warnings triggered by the upstream sources.
+#
+if ($c.class == 'msvc')
+  c.coptions += /wd4244
