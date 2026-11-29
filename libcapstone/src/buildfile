@@ -84,10 +84,14 @@ lib{capstone}:
 # be used in place of another pre-release or the final version. See
 # the version module for details on the version.* variable values.
 #
+# On Linux match upstream's libcapstone.so.<major> SONAME, which the
+# upstream language bindings load by name at runtime.
+#
 if $version.pre_release
   lib{capstone}: bin.lib.version = "-$version.project_id"
 else
-  lib{capstone}: bin.lib.version = "-$version.major.$version.minor"
+  lib{capstone}: bin.lib.version = "-$version.major.$version.minor" \
+                                   linux@"$version.major.$version.minor.$version.patch"
 
 # Don't install private headers.
 #
