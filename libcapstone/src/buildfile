@@ -16,6 +16,10 @@ lib{capstone}: $pub/{$pub_hdrs}
 #
 lib{capstone}: {h c}{**} $impl_libs $intf_libs
 
+# Instruction tables included by the architecture sources.
+#
+lib{capstone}: file{**.inc}: include = adhoc
+
 # Build options.
 #
 out_pfx_inc = [dir_path] $out_root/include/
@@ -23,11 +27,43 @@ src_pfx_inc = [dir_path] $src_root/include/
 out_pfx_src = [dir_path] $out_root/src/
 src_pfx_src = [dir_path] $src_root/src/
 
+# The last two resolve the upstream sources including the public headers
+# relative to the upstream root ("include/capstone/...") and to arch/*/
+# ("../../include/capstone/...").
+#
 c.poptions =+ "-I$out_pfx_src" "-I$src_pfx_src" \
-              "-I$out_pfx_inc" "-I$src_pfx_inc"
+              "-I$out_pfx_inc" "-I$src_pfx_inc" \
+              "-I$src_root" "-I$src_pfx_src/arch"
 
-#obja{*}: c.poptions += -DCAPSTONE_STATIC_BUILD
-#objs{*}: c.poptions += -DCAPSTONE_SHARED_BUILD
+# Enable all the architectures and use the system memory allocation
+# functions, as upstream does by default.
+#
+c.poptions += -DCAPSTONE_HAS_AARCH64    \
+              -DCAPSTONE_HAS_ALPHA      \
+              -DCAPSTONE_HAS_ARC        \
+              -DCAPSTONE_HAS_ARM        \
+              -DCAPSTONE_HAS_BPF        \
+              -DCAPSTONE_HAS_EVM        \
+              -DCAPSTONE_HAS_HPPA       \
+              -DCAPSTONE_HAS_LOONGARCH  \
+              -DCAPSTONE_HAS_M68K       \
+              -DCAPSTONE_HAS_M680X      \
+              -DCAPSTONE_HAS_MIPS       \
+              -DCAPSTONE_HAS_MOS65XX    \
+              -DCAPSTONE_HAS_POWERPC    \
+              -DCAPSTONE_HAS_RISCV      \
+              -DCAPSTONE_HAS_SH         \
+              -DCAPSTONE_HAS_SPARC      \
+              -DCAPSTONE_HAS_SYSTEMZ    \
+              -DCAPSTONE_HAS_TMS320C64X \
+              -DCAPSTONE_HAS_TRICORE    \
+              -DCAPSTONE_HAS_WASM       \
+              -DCAPSTONE_HAS_X86        \
+              -DCAPSTONE_HAS_XCORE      \
+              -DCAPSTONE_HAS_XTENSA     \
+              -DCAPSTONE_USE_SYS_DYN_MEM
+
+objs{*}: c.poptions += -DCAPSTONE_SHARED
 
 # Export options.
 #
@@ -36,9 +72,6 @@ lib{capstone}:
   c.export.poptions = "-I$out_pfx_inc" "-I$src_pfx_inc"
   c.export.libs = $intf_libs
 }
-
-#liba{capstone}: c.export.poptions += -DCAPSTONE_STATIC
-#libs{capstone}: c.export.poptions += -DCAPSTONE_SHARED
 
 # For pre-releases use the complete version to make sure they cannot
 # be used in place of another pre-release or the final version. See
