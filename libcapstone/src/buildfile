@@ -65,6 +65,13 @@ c.poptions += -DCAPSTONE_HAS_AARCH64    \
 
 objs{*}: c.poptions += -DCAPSTONE_SHARED
 
+# These sources paste true/false into function names and expect them to
+# expand to 1/0 like the pre-C23 <stdbool.h> macros, which C23 keywords
+# don't.
+#
+arch/ARM/obj{ARMDisassembler ARMInstPrinter}: c.poptions += -Dtrue=1 -Dfalse=0
+arch/AArch64/obj{AArch64InstPrinter}:         c.poptions += -Dtrue=1 -Dfalse=0
+
 # Export options.
 #
 lib{capstone}:
