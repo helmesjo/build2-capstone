@@ -1,1 +1,4 @@
-./: {*/ -build/} doc{README.md PACKAGE-README.md ChangeLog} legal{LICENSE.TXT LICENSE_LLVM.TXT} manifest
+# Only src/cstool/ has a buildfile, the other src/ subdirectories contain
+# just the private library headers that it includes.
+#
+./: {*/ -build/ -src/} src/cstool/ doc{README.md PACKAGE-README.md ChangeLog} legal{LICENSE.TXT LICENSE_LLVM.TXT} manifest
