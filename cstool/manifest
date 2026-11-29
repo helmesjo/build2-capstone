@@ -1,16 +1,17 @@
 : 1
 name: cstool
-version: 0.1.0-a.0.z
+version: 6.0.0-a.0.z
 language: c
-project: build2-capstone
-summary: cstool C executable
-license: BSD-3-Clause ; BSD 3-Clause "New" or "Revised" License.
+project: capstone
+summary: Multi-architecture disassembler command line tool
+license: BSD-3-Clause, NCSA, Apache-2.0 WITH LLVM-exception ; BSD-3-Clause for capstone itself, NCSA and Apache-2.0 WITH LLVM-exception for the LLVM-derived sources.
 description-file: README.md
 package-description-file: PACKAGE-README.md
-changes-file: CHANGELOG
-url: https://example.org/upstream
-email: upstream@example.org
-package-url: https://github.com/build2-packaging/build2-capstone
+changes-file: ChangeLog
+url: https://www.capstone-engine.org
+email: aquynh@gmail.com
+package-url: https://github.com/build2-packaging/capstone
 package-email: packaging@build2.org ; Mailing list.
 depends: * build2 >= 0.18.0
 depends: * bpkg >= 0.18.0
+depends: libcapstone == $
