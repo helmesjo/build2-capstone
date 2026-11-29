@@ -1,0 +1,1 @@
+../../../upstream/tests/unit/riscv_insn_name_segv.c

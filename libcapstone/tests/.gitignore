@@ -1,6 +1,18 @@
 # Test executables.
 #
-driver
+test_iter
+test_skipdata
+test_customized_mnem
+test_litbase
+test_poc
+compat_header_build_test
+api
+m68k_insn_name_segv
+riscv_insn_name_segv
+riscv_op_count_iter
+riscv_reg_access
+riscv_sysreg
+wasm_brtable_size
 
 # Testscript output directories (can be symlinks).
 #

@@ -1,2 +1,4 @@
 include/capstone symlink=dir
 src/arch symlink=dir
+tests/integration/compat_header symlink=dir
+tests/unit/include symlink=dir

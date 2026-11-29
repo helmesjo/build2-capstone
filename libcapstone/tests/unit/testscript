@@ -1,0 +1,4 @@
+# The upstream tests print the instructions they disassemble, so only show
+# that output at verbosity level 2 or higher.
+#
+$* >!

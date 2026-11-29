@@ -1,0 +1,1 @@
+../../../upstream/tests/unit/wasm_brtable_size.c

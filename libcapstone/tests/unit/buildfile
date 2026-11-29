@@ -1,0 +1,6 @@
+import libs = libcapstone%lib{capstone}
+
+for t: c{*}
+  ./: exe{$name($t)}: $t include/h{unit_test} $libs testscript
+
+c.poptions =+ "-I$src_base/include"
