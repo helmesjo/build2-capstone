@@ -1,9 +1,8 @@
-# cstool - An executable
+# cstool - Multi-architecture disassembler command line tool
 
-This is a `build2` package for the [`<UPSTREAM-NAME>`](https://<UPSTREAM-URL>)
-executable. It is a <SUMMARY-OF-FUNCTIONALITY>.
-
-Note that the `cstool` executable in this package provides `build2` metadata.
+This is a `build2` package for the [`capstone`](https://github.com/capstone-engine/capstone)
+`cstool` executable. It is a command line tool that disassembles hexadecimal
+machine code strings for any of the architectures supported by `capstone`.
 
 
 ## Usage
@@ -13,13 +12,13 @@ To start using `cstool` in your project, add the following build-time
 appropriate:
 
 ```
-depends: * cstool ^<VERSION>
+depends: * cstool ^6.0.0
 ```
 
 Then import the executable in your `buildfile`:
 
 ```
-import! [metadata] <TARGET> = cstool%exe{<TARGET>}
+import! cstool = cstool%exe{cstool}
 ```
 
 
@@ -28,18 +27,12 @@ import! [metadata] <TARGET> = cstool%exe{<TARGET>}
 This package provides the following importable targets:
 
 ```
-exe{<TARGET>}
+exe{cstool}
 ```
 
-<DESCRIPTION-OF-IMPORTABLE-TARGETS>
+The `capstone` command line disassembler.
 
 
 ## Configuration variables
 
-This package provides the following configuration variables:
-
-```
-[bool] config.cstool.<VARIABLE> ?= false
-```
-
-<DESCRIPTION-OF-CONFIG-VARIABLES>
+This package provides no configuration variables.
